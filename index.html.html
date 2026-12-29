@@ -42,7 +42,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       background-color: var(--surface);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -95,15 +94,13 @@
     .page-view {
       display: none;
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.28s ease-out;
     }
     .page-view.active {
       display: block;
     }
     .page-view.visible {
       opacity: 1;
-      transform: translateY(0);
     }
 
     /* Scroll reveal */
@@ -1293,9 +1290,9 @@
       closeMobileMenu();
       closeTimePicker();
       if (typeof restoreY === 'number') {
-        window.scrollTo({ top: restoreY, left: 0, behavior: 'auto' });
+        window.scrollTo({ top: restoreY, left: 0, behavior: 'instant' });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
       observeReveals();
     }
